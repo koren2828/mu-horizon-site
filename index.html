@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090a0d" />
+  <title>MU Horizon | עולם חדש מתחיל</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090a0d;
+      --surface: #111318;
+      --surface-raised: #17191f;
+      --gold: #d7b267;
+      --gold-light: #f0d99e;
+      --red: #9c3d32;
+      --text: #f3efe7;
+      --muted: #aaa59b;
+      --line: rgba(215, 178, 103, 0.25);
+      --content: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    .wrap { width: min(var(--content), calc(100% - 40px)); margin-inline: auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(9, 10, 13, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .topbar-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--gold-light);
+      text-decoration: none;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--gold);
+      transform: rotate(45deg);
+      color: var(--gold-light);
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+      letter-spacing: 0;
+    }
+    .brand-mark span { transform: rotate(-45deg); }
+    .nav { display: flex; align-items: center; gap: 26px; }
+    .nav a {
+      color: #d2cdc4;
+      font-size: 0.93rem;
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+    .nav a:hover, .nav a:focus-visible { color: var(--gold-light); }
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 22px;
+      border: 1px solid var(--gold);
+      color: #17120a;
+      background: linear-gradient(135deg, #f1d99f, #bd8e3d);
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: filter 160ms ease, transform 160ms ease;
+    }
+    .button:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .button-quiet {
+      color: var(--gold-light);
+      background: rgba(10, 10, 12, 0.42);
+    }
+    .button-small { min-height: 40px; padding: 7px 16px; font-size: 0.9rem; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 580px;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 50% 32%, rgba(176, 113, 56, 0.23), transparent 34%),
+        radial-gradient(ellipse at 15% 70%, rgba(86, 35, 29, 0.3), transparent 38%),
+        radial-gradient(ellipse at 85% 70%, rgba(37, 51, 72, 0.32), transparent 36%),
+        linear-gradient(180deg, #101116 0%, #171317 50%, #090a0d 100%);
+    }
+    .hero::before, .hero::after {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      pointer-events: none;
+    }
+    .hero::before {
+      inset: 0;
+      opacity: 0.42;
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, #f0d99e 99%, transparent),
+        radial-gradient(1px 1px at 78% 22%, #f0d99e 99%, transparent),
+        radial-gradient(1px 1px at 30% 62%, #f0d99e 99%, transparent),
+        radial-gradient(2px 2px at 88% 55%, #f0d99e 99%, transparent),
+        radial-gradient(1px 1px at 65% 80%, #f0d99e 99%, transparent);
+    }
+    .hero::after {
+      width: min(660px, 85vw);
+      aspect-ratio: 1;
+      border: 1px solid rgba(215, 178, 103, 0.09);
+      border-radius: 50%;
+      top: -34%;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 0 42px rgba(215, 178, 103, 0.025), 0 0 0 90px rgba(215, 178, 103, 0.02);
+    }
+    .hero-content { padding-block: 88px 78px; text-align: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      font-size: 0.83rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+    }
+    .eyebrow::before, .eyebrow::after { width: 30px; height: 1px; background: var(--gold); content: ""; }
+    .hero h1 {
+      max-width: 860px;
+      margin: 17px auto 16px;
+      color: var(--gold-light);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.5rem, 7vw, 5.2rem);
+      font-weight: 600;
+      line-height: 1.1;
+      text-shadow: 0 5px 35px rgba(0, 0, 0, 0.7);
+    }
+    .hero p { max-width: 650px; margin: 0 auto 30px; color: #d0c9bd; font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 13px; }
+    .hero-note { margin-top: 21px; color: #9c968b; font-size: 0.82rem; }
+
+    .section { padding-block: 70px; }
+    .section-heading { margin-bottom: 28px; }
+    .section-heading.center { text-align: center; }
+    .section-heading h2 {
+      margin: 5px 0 4px;
+      color: var(--gold-light);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.75rem, 4vw, 2.45rem);
+      font-weight: 600;
+    }
+    .section-heading p { max-width: 620px; margin: 0; color: var(--muted); }
+    .section-heading.center p { margin-inline: auto; }
+
+    .world-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line);
+      background: linear-gradient(115deg, rgba(24, 21, 20, 0.96), rgba(15, 17, 21, 0.96));
+    }
+    .world-stat { padding: 24px 16px; text-align: center; }
+    .world-stat + .world-stat { border-right: 1px solid var(--line); }
+    .world-stat strong { display: block; color: var(--gold-light); font-family: Georgia, serif; font-size: 1.35rem; }
+    .world-stat span { color: var(--muted); font-size: 0.88rem; }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      position: relative;
+      min-height: 210px;
+      padding: 25px;
+      border: 1px solid rgba(215, 178, 103, 0.19);
+      background: linear-gradient(145deg, rgba(24, 26, 31, 0.96), rgba(15, 16, 20, 0.98));
+      transition: border-color 180ms ease, transform 180ms ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(215, 178, 103, 0.55); }
+    .card-symbol {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      margin-bottom: 17px;
+      border: 1px solid var(--line);
+      color: var(--gold-light);
+      font-size: 1.25rem;
+    }
+    .card h3 { margin: 0 0 8px; color: #f1e7d4; font-size: 1.15rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .card-link { display: inline-block; margin-top: 17px; color: var(--gold); font-size: 0.88rem; text-decoration: none; }
+
+    .classes { background: linear-gradient(180deg, transparent, rgba(20, 18, 18, 0.65), transparent); }
+    .class-card { min-height: 245px; overflow: hidden; }
+    .class-card::after {
+      position: absolute;
+      left: 8px;
+      bottom: -34px;
+      color: rgba(215, 178, 103, 0.08);
+      font-family: Georgia, serif;
+      font-size: 9rem;
+      line-height: 1;
+      content: attr(data-mark);
+      pointer-events: none;
+    }
+    .class-card > * { position: relative; z-index: 1; }
+    .class-type { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.1em; }
+
+    .server-panel {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 20px;
+      padding: 26px;
+      border: 1px solid var(--line);
+      background: linear-gradient(110deg, #17181d, #101114);
+    }
+    .server-title { display: flex; align-items: center; gap: 12px; }
+    .server-light { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgba(215, 178, 103, 0.45); }
+    .server-title h3 { margin: 0; font-size: 1.1rem; }
+    .server-title p { margin: 3px 0 0; color: var(--muted); font-size: 0.88rem; }
+    .server-meta { display: flex; gap: 26px; color: var(--muted); font-size: 0.88rem; }
+    .server-meta strong { color: var(--gold-light); }
+
+    .join {
+      padding-block: 64px;
+      border-block: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at center, rgba(131, 76, 43, 0.2), transparent 65%),
+        #101114;
+      text-align: center;
+    }
+    .join h2 { margin: 0 0 8px; color: var(--gold-light); font-family: Georgia, serif; font-size: 2rem; }
+    .join p { margin: 0 auto 22px; color: var(--muted); }
+    footer { padding-block: 28px; color: #8d887f; font-size: 0.82rem; text-align: center; }
+
+    .modal-backdrop {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(0, 0, 0, 0.78);
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal {
+      width: min(100%, 420px);
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: var(--surface-raised);
+      box-shadow: 0 20px 70px rgba(0, 0, 0, 0.6);
+    }
+    .modal h2 { margin: 0; color: var(--gold-light); font-family: Georgia, serif; }
+    .modal p { color: var(--muted); font-size: 0.9rem; }
+    .modal input {
+      width: 100%;
+      min-height: 46px;
+      margin: 7px 0 15px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .modal input:focus-visible, .button:focus-visible, a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 3px;
+    }
+    .modal .button { width: 100%; }
+    [hidden] { display: none !important; }
+    .dashboard { display: grid; gap: 20px; }
+    .dashboard-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(24, 26, 31, 0.96), rgba(15, 16, 20, 0.98));
+    }
+    .dashboard-card h3 { margin: 0 0 14px; color: var(--gold-light); font-family: Georgia, serif; }
+    .dashboard-card p { color: var(--muted); }
+    .dashboard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .dashboard-form { display: grid; gap: 10px; }
+    .dashboard-form label, .modal label { color: #d7d1c6; font-size: 0.9rem; }
+    .dashboard-form input, .dashboard-form textarea, .dashboard-form select {
+      width: 100%;
+      min-height: 43px;
+      padding: 9px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .dashboard-form textarea { min-height: 96px; resize: vertical; }
+    .dashboard-form .button { justify-self: start; }
+    .form-message:empty { display: none; }
+    .data-list { display: grid; gap: 10px; }
+    .data-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .data-row strong { color: var(--text); }
+    .role-tag { display: inline-block; padding: 3px 9px; border: 1px solid var(--line); color: var(--gold-light); }
+    .auth-actions { display: grid; gap: 10px; }
+    .auth-actions .button-quiet { border: 1px solid var(--line); color: var(--gold-light); background: transparent; }
+    .config-warning { padding: 10px; border: 1px solid rgba(215, 178, 103, 0.3); color: var(--gold-light) !important; }
+    .modal-close {
+      float: left;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    .form-message { min-height: 1.4em; margin-bottom: 0; color: var(--gold-light) !important; }
+
+    @media (max-width: 760px) {
+      .topbar-inner { min-height: 68px; flex-wrap: wrap; gap: 10px; padding-block: 12px; }
+      .nav { order: 3; width: 100%; justify-content: center; gap: 19px; }
+      .nav a { font-size: 0.85rem; }
+      .brand { font-size: 1.1rem; }
+      .brand-mark { width: 32px; height: 32px; }
+      .hero { min-height: 520px; }
+      .hero-content { padding-block: 76px 60px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: auto; }
+      .server-panel { grid-template-columns: 1fr; }
+      .server-meta { justify-content: space-between; gap: 10px; }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .data-row { align-items: flex-start; flex-direction: column; }
+      .section { padding-block: 52px; }
+    }
+    @media (max-width: 430px) {
+      .wrap { width: min(var(--content), calc(100% - 28px)); }
+      .topbar-inner > .button { min-height: 38px; padding: 6px 11px; font-size: 0.82rem; }
+      .nav { gap: 13px; }
+      .nav a { font-size: 0.78rem; }
+      .world-stat { padding: 18px 7px; }
+      .world-stat strong { font-size: 1.1rem; }
+      .world-stat span { font-size: 0.76rem; }
+      .world-strip { grid-template-columns: repeat(2, 1fr); }
+      .world-stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
+      .server-meta { font-size: 0.79rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#home" aria-label="MU Horizon - ראש העמוד">
+        <span class="brand-mark" aria-hidden="true"><span>H</span></span>
+        <span>MU HORIZON</span>
+      </a>
+      <nav class="nav" aria-label="ניווט ראשי">
+        <a href="#news">חדשות</a>
+        <a href="#world">העולם</a>
+        <a href="#classes">דמויות</a>
+        <a href="#servers">שרתים</a>
+      </nav>
+      <button class="button button-small" type="button" data-open-profile>אזור שחקן</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-content">
+        <span class="eyebrow">העולם של MU HORIZON</span>
+        <h1>אגדה חדשה<br />מתחילה כאן</h1>
+        <p>צאו למסע בעולם פנטזיה אפל, בחרו את הדרך שלכם, אספו ציוד אגדי והילחמו לצד חברים — בהרפתקת אקשן חדשה בהשראת משחקי MMORPG קלאסיים.</p>
+        <div class="hero-actions">
+          <a class="button" href="https://www.roblox.com/games/0000000000" target="_blank" rel="noopener noreferrer">הצטרפו להרפתקה</a>
+          <a class="button button-quiet" href="#world">גלו את העולם</a>
+        </div>
+        <div class="hero-note">פרויקט מעריצים עצמאי ב-Roblox · אינו קשור רשמית ל-Webzen או ל-MU Classic</div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="מידע על העולם">
+      <div class="world-strip">
+        <div class="world-stat"><strong>עונה ראשונה</strong><span>תחילת המסע</span></div>
+        <div class="world-stat"><strong>3 קלאסים</strong><span>בחרו את סגנון הלחימה</span></div>
+        <div class="world-stat"><strong>אירועים שבועיים</strong><span>הקרב הבא: שבת, 20:00</span></div>
+        <div class="world-stat"><strong id="onlineCount">—</strong><span>מחוברים לאתר</span></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="news">
+      <div class="section-heading">
+        <span class="eyebrow">מה חדש בעולם</span>
+        <h2>חדשות ואירועים</h2>
+        <p>כל מה שמחכה לכם בהרפתקה — מהקרב השבועי ועד האתגרים הבאים.</p>
+      </div>
+      <div class="cards" id="announcementList">
+        <article class="card">
+          <div class="card-symbol" aria-hidden="true">⚔</div>
+          <h3>מצור הטירה</h3>
+          <p>אספו את הגילדה, תכננו את המהלך והילחמו על השליטה בטירה באירוע השבועי.</p>
+          <a class="card-link" href="#servers">שבת · 20:00 ←</a>
+        </article>
+        <article class="card">
+          <div class="card-symbol" aria-hidden="true">✦</div>
+          <h3>מסע הצייד</h3>
+          <p>צאו בעקבות מפלצות מסוכנות, אספו שלל נדיר והתחזקו לקראת האתגרים הבאים.</p>
+          <a class="card-link" href="#world">גלו את העולם ←</a>
+        </article>
+        <article class="card">
+          <div class="card-symbol" aria-hidden="true">⬡</div>
+          <h3>שדרוג ציוד</h3>
+          <p>חזקו את הנשק והשריון שלכם, וצרו דמות שתעמוד בכל מבחן.</p>
+          <a class="card-link" href="#classes">בחרו דמות ←</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section classes" id="classes">
+      <div class="wrap">
+        <div class="section-heading center">
+          <span class="eyebrow">מצאו את הדרך שלכם</span>
+          <h2>בחרו את הקלאס שלכם</h2>
+          <p>שלושה סגנונות לחימה — איזה גיבור תהיו?</p>
+        </div>
+        <div class="cards">
+          <article class="card class-card" data-mark="I">
+            <span class="class-type">לוחם · קרב פנים אל פנים</span>
+            <h3>Dark Knight</h3>
+            <p>לוחם קשוח שמוביל את החבורה, סופג את המכה ומשיב בעוצמה.</p>
+          </article>
+          <article class="card class-card" data-mark="II">
+            <span class="class-type">קוסם · שליטה מרחוק</span>
+            <h3>Dark Wizard</h3>
+            <p>אשף מסתורי המשתמש בכשפים עוצמתיים כדי לשלוט בשדה הקרב.</p>
+          </article>
+          <article class="card class-card" data-mark="III">
+            <span class="class-type">קשתית · תמיכה ודיוק</span>
+            <h3>Fairy Elf</h3>
+            <p>קשתית זריזה שמסייעת לבני בריתה ופוגעת באויבים ממרחק.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="world">
+      <div class="section-heading">
+        <span class="eyebrow">העולם מחכה לכם</span>
+        <h2>התחילו את המסע</h2>
+        <p>התחזקו, הצטרפו לקבוצה וגלו מה מסתתר מעבר לאופק.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-symbol" aria-hidden="true">⬆</div>
+          <h3>התקדמות וריסטים</h3>
+          <p>התקדמו צעד אחר צעד, פתחו אפשרויות חדשות ובנו דמות שמתאימה לכם.</p>
+        </article>
+        <article class="card">
+          <div class="card-symbol" aria-hidden="true">◇</div>
+          <h3>ציוד ושדרוגים</h3>
+          <p>אספו ציוד, שדרגו פריטים והתכוננו למפגשים הקשים ביותר.</p>
+        </article>
+        <article class="card">
+          <div class="card-symbol" aria-hidden="true">♜</div>
+          <h3>גילדות ובוסים</h3>
+          <p>מצאו בני ברית, התמודדו מול בוסים והשתתפו באירועים קבוצתיים.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="servers">
+      <div class="section-heading">
+        <span class="eyebrow">בחרו את הזירה</span>
+        <h2>השרתים שלנו</h2>
+      </div>
+      <div class="server-panel">
+        <div class="server-title">
+          <span class="server-light" aria-hidden="true"></span>
+          <div><h3 id="serverName">Horizon · עולם ראשי</h3><p id="serverDescription">ההרפתקה המרכזית של הקהילה</p></div>
+        </div>
+        <div class="server-meta">
+          <span>EXP: <strong id="serverExp">x150</strong></span>
+          <span>Drop: <strong id="serverDrop">40%</strong></span>
+          <span>מצב: <strong id="serverState">מתוכנן</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="adminPanel" hidden>
+      <div class="section-heading">
+        <span class="eyebrow">כלים לצוות</span>
+        <h2>מרכז ניהול</h2>
+        <p id="accountSummary">מתחברים כדי לפתוח את כלי הצוות.</p>
+        <button class="button button-quiet button-small" id="signOutButton" type="button" hidden>התנתקות</button>
+      </div>
+      <div class="dashboard">
+        <section class="dashboard-card" id="ticketFormCard" hidden>
+          <h3>פתיחת פנייה לתמיכה</h3>
+          <form class="dashboard-form" id="ticketForm">
+            <label for="ticketSubject">נושא</label>
+            <input id="ticketSubject" name="subject" maxlength="120" required />
+            <label for="ticketMessage">תיאור הפנייה</label>
+            <textarea id="ticketMessage" name="message" maxlength="2000" required></textarea>
+            <button class="button button-small" type="submit">שליחת פנייה</button>
+            <p class="form-message" id="ticketMessageStatus" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="dashboard-card" id="ticketQueueCard" hidden>
+          <h3>תור פניות</h3>
+          <div class="data-list" id="ticketList"></div>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="dashboard-card" id="onlineUsersCard" hidden>
+            <h3>מי מחובר לאתר עכשיו</h3>
+            <div class="data-list" id="onlineUsersList"></div>
+          </section>
+
+          <section class="dashboard-card" id="announcementCard" hidden>
+            <h3>פרסום הודעה</h3>
+            <form class="dashboard-form" id="announcementForm">
+              <label for="announcementTitle">כותרת</label>
+              <input id="announcementTitle" name="title" maxlength="120" required />
+              <label for="announcementBody">תוכן</label>
+              <textarea id="announcementBody" name="body" maxlength="2000" required></textarea>
+              <button class="button button-small" type="submit">פרסום באתר</button>
+              <p class="form-message" id="announcementMessage" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="dashboard-card" id="serverEditCard" hidden>
+            <h3>עדכון מצב שרת</h3>
+            <form class="dashboard-form" id="serverForm">
+              <label for="serverStatusInput">מצב</label>
+              <select id="serverStatusInput" name="status">
+                <option value="פעיל">פעיל</option>
+                <option value="תחזוקה">תחזוקה</option>
+                <option value="מתוכנן">מתוכנן</option>
+              </select>
+              <label for="serverExpInput">קצב EXP</label>
+              <input id="serverExpInput" name="exp_rate" maxlength="20" required />
+              <label for="serverDropInput">קצב Drop</label>
+              <input id="serverDropInput" name="drop_rate" maxlength="20" required />
+              <button class="button button-small" type="submit">שמירת מצב</button>
+              <p class="form-message" id="serverMessage" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="dashboard-card" id="moderationCard" hidden>
+            <h3>רישום פעולת מודרציה</h3>
+            <form class="dashboard-form" id="moderationForm">
+              <label for="moderationTarget">Roblox User ID או כינוי</label>
+              <input id="moderationTarget" name="target" maxlength="64" required />
+              <label for="moderationAction">פעולה</label>
+              <select id="moderationAction" name="action">
+                <option value="warn">אזהרה</option>
+                <option value="mute">השתקה</option>
+                <option value="kick">הרחקה מהשרת</option>
+                <option value="ban">חסימה</option>
+              </select>
+              <label for="moderationReason">סיבה</label>
+              <textarea id="moderationReason" name="reason" maxlength="1000" required></textarea>
+              <button class="button button-small" type="submit">שמירת דיווח</button>
+              <p class="form-message" id="moderationMessage" role="status" aria-live="polite"></p>
+            </form>
+            <div class="data-list" id="moderationList"></div>
+          </section>
+
+          <section class="dashboard-card" id="roleManagementCard" hidden>
+            <h3>ניהול תפקידים</h3>
+            <p>שינוי תפקיד מוגן בצד השרת; רק בעלים יכול להעניק תפקיד Owner.</p>
+            <form class="dashboard-form" id="roleForm">
+              <label for="roleTarget">חשבון</label>
+              <select id="roleTarget" name="user_id" required></select>
+              <label for="roleChoice">תפקיד חדש</label>
+              <select id="roleChoice" name="role" required></select>
+              <button class="button button-small" type="submit">עדכון הרשאה</button>
+              <p class="form-message" id="roleMessage" role="status" aria-live="polite"></p>
+            </form>
+            <div class="data-list" id="userList"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="join">
+      <div class="wrap">
+        <span class="eyebrow">ההרפתקה מתחילה עכשיו</span>
+        <h2>האם תענו לקריאה?</h2>
+        <p>הצטרפו לקהילה והתכוננו לכתוב את הפרק הבא בעולם Horizon.</p>
+        <a class="button" href="https://www.roblox.com/games/0000000000" target="_blank" rel="noopener noreferrer">שחקו עכשיו ב-Roblox</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">MU Horizon הוא פרויקט מעריצים עצמאי ב-Roblox, ואינו קשור רשמית ל-Webzen או ל-MU Classic.</div>
+  </footer>
+
+  <div class="modal-backdrop" id="authModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" data-close-auth aria-label="סגירה">×</button>
+      <h2 id="modalTitle">התחברות לאזור השחקן</h2>
+      <p id="authDescription">התחברו או צרו חשבון כדי להיכנס לקהילה.</p>
+      <p class="config-warning" id="configWarning" hidden>יש לחבר פרויקט Supabase לפי קובץ ההגדרות לפני שאפשר להתחבר.</p>
+      <form id="authForm">
+        <div id="signupFields" hidden>
+          <label for="signupNickname">כינוי במשחק</label>
+          <input id="signupNickname" name="nickname" type="text" maxlength="20" autocomplete="nickname" />
+        </div>
+        <label for="authEmail">אימייל</label>
+        <input id="authEmail" name="email" type="email" autocomplete="email" required />
+        <label for="authPassword">סיסמה</label>
+        <input id="authPassword" name="password" type="password" minlength="8" autocomplete="current-password" required />
+        <div class="auth-actions">
+          <button class="button" id="authSubmit" type="submit">התחברות</button>
+          <button class="button button-quiet" id="authModeToggle" type="button">יצירת חשבון חדש</button>
+        </div>
+        <p class="form-message" id="authMessage" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    const authModal = document.getElementById('authModal');
+    const authForm = document.getElementById('authForm');
+    const authMessage = document.getElementById('authMessage');
+    const authSubmit = document.getElementById('authSubmit');
+    const authModeToggle = document.getElementById('authModeToggle');
+    const signupFields = document.getElementById('signupFields');
+    const nicknameField = document.getElementById('signupNickname');
+    const adminPanel = document.getElementById('adminPanel');
+    const roleNames = {
+      player: 'שחקן',
+      helper: 'Helper',
+      mod: 'Mod',
+      developer: 'Developer',
+      admin: 'Admin',
+      owner: 'Owner'
+    };
+    const roleRank = { player: 0, helper: 1, mod: 2, developer: 3, admin: 4, owner: 5 };
+    let supabaseClient = null;
+    let currentUser = null;
+    let currentProfile = null;
+    let signingUp = false;
+    let backendReady = false;
+    let backendError = '';
+    let presenceTimer = null;
+
+    function showMessage(id, text) {
+      document.getElementById(id).textContent = text;
+    }
+
+    function isConfigured() {
+      return SUPABASE_URL.startsWith('https://')
+        && !SUPABASE_URL.includes('YOUR_PROJECT_ID')
+        && SUPABASE_ANON_KEY.length > 20
+        && !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY');
+    }
+
+    function openAuth() {
+      authMessage.textContent = '';
+      const configWarning = document.getElementById('configWarning');
+      configWarning.hidden = backendReady;
+      configWarning.textContent = backendError || 'יש לחבר פרויקט Supabase לפי קובץ ההגדרות לפני שאפשר להתחבר.';
+      authForm.hidden = !backendReady;
+      authModal.classList.add('is-open');
+      authModal.setAttribute('aria-hidden', 'false');
+      if (backendReady) document.getElementById('authEmail').focus();
+    }
+
+    function closeAuth() {
+      authModal.classList.remove('is-open');
+      authModal.setAttribute('aria-hidden', 'true');
+    }
+
+    function setSignupMode(enabled) {
+      signingUp = enabled;
+      signupFields.hidden = !enabled;
+      nicknameField.required = enabled;
+      document.getElementById('authPassword').autocomplete = enabled ? 'new-password' : 'current-password';
+      authSubmit.textContent = enabled ? 'יצירת חשבון' : 'התחברות';
+      authModeToggle.textContent = enabled ? 'כבר יש לי חשבון' : 'יצירת חשבון חדש';
+      authMessage.textContent = '';
+    }
+
+    function safeText(tag, text) {
+      const element = document.createElement(tag);
+      element.textContent = text ?? '';
+      return element;
+    }
+
+    async function loadProfile() {
+      const { data, error } = await supabaseClient
+        .from('profiles')
+        .select('user_id,nickname,role')
+        .eq('user_id', currentUser.id)
+        .single();
+      if (error) throw error;
+      currentProfile = data;
+    }
+
+    function appendDataRow(container, title, detail) {
+      const row = document.createElement('div');
+      row.className = 'data-row';
+      row.append(safeText('strong', title), safeText('span', detail));
+      container.append(row);
+    }
+
+    async function loadAnnouncements() {
+      const { data, error } = await supabaseClient
+        .from('announcements')
+        .select('title,body,created_at')
+        .eq('published', true)
+        .order('created_at', { ascending: false })
+        .limit(6);
+      if (error) throw error;
+      if (!data.length) return;
+      const list = document.getElementById('announcementList');
+      if (!list) return;
+      list.replaceChildren();
+      data.forEach((announcement) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.append(safeText('h3', announcement.title), safeText('p', announcement.body));
+        list.append(card);
+      });
+    }
+
+    async function loadServerStatus() {
+      const { data, error } = await supabaseClient
+        .from('server_status')
+        .select('name,status,exp_rate,drop_rate')
+        .eq('id', 1)
+        .single();
+      if (error) throw error;
+      document.getElementById('serverName').textContent = data.name;
+      document.getElementById('serverDescription').textContent = 'עדכון שרת מהקהילה';
+      document.getElementById('serverState').textContent = data.status;
+      document.getElementById('serverExp').textContent = data.exp_rate;
+      document.getElementById('serverDrop').textContent = data.drop_rate;
+      document.querySelector('.server-light').style.background = data.status === 'פעיל' ? '#75c88a' : 'var(--gold)';
+      document.getElementById('serverStatusInput').value = data.status;
+      document.getElementById('serverExpInput').value = data.exp_rate;
+      document.getElementById('serverDropInput').value = data.drop_rate;
+    }
+
+    async function loadOnlineCount() {
+      if (!supabaseClient) return;
+      const { data, error } = await supabaseClient.rpc('get_online_count');
+      if (error) {
+        console.error(error);
+        return;
+      }
+      document.getElementById('onlineCount').textContent = String(data);
+    }
+
+    async function loadOnlineUsers() {
+      const cutoff = new Date(Date.now() - 90000).toISOString();
+      const { data, error } = await supabaseClient
+        .from('user_presence')
+        .select('nickname,last_seen')
+        .gt('last_seen', cutoff)
+        .order('last_seen', { ascending: false })
+        .limit(100);
+      if (error) throw error;
+      const list = document.getElementById('onlineUsersList');
+      list.replaceChildren();
+      data.forEach((user) => {
+        appendDataRow(list, user.nickname || 'שחקן ללא כינוי', 'מחובר עכשיו');
+      });
+      if (!data.length) list.append(safeText('p', 'אין כרגע משתמשים מחוברים לאתר.'));
+    }
+
+    async function loadTickets() {
+      const { data, error } = await supabaseClient
+        .from('support_tickets')
+        .select('id,user_id,subject,message,status,created_at')
+        .order('created_at', { ascending: false })
+        .limit(30);
+      if (error) throw error;
+      const list = document.getElementById('ticketList');
+      list.replaceChildren();
+      const { data: replies, error: repliesError } = data.length
+        ? await supabaseClient.from('ticket_replies')
+          .select('ticket_id,author_id,message')
+          .in('ticket_id', data.map((ticket) => ticket.id))
+        : { data: [], error: null };
+      if (repliesError) throw repliesError;
+      data.forEach((ticket) => {
+        const row = document.createElement('article');
+        row.className = 'data-row';
+        const details = document.createElement('div');
+        details.append(
+          safeText('strong', `#${ticket.id} · ${ticket.subject}`),
+          safeText('p', `${ticket.message} · ${ticket.status === 'open' ? 'פתוחה' : 'סגורה'}`)
+        );
+        row.append(details);
+        replies.filter((reply) => reply.ticket_id === ticket.id).forEach((reply) => {
+          const replyText = safeText('p', reply.message);
+          replyText.className = 'ticket-reply';
+          row.append(replyText);
+        });
+        if (ticket.status === 'open') {
+          const replyForm = document.createElement('form');
+          replyForm.className = 'dashboard-form';
+          const replyInput = document.createElement('textarea');
+          replyInput.maxLength = 2000;
+          replyInput.required = true;
+          replyInput.setAttribute('aria-label', `תגובה לפנייה ${ticket.id}`);
+          const replyButton = document.createElement('button');
+          replyButton.className = 'button button-small button-quiet';
+          replyButton.type = 'submit';
+          replyButton.textContent = 'שליחת תגובה';
+          replyForm.append(replyInput, replyButton);
+          replyForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const { error: replyError } = await supabaseClient.from('ticket_replies').insert({
+              ticket_id: ticket.id,
+              author_id: currentUser.id,
+              message: replyInput.value.trim()
+            });
+            if (replyError) {
+              showMessage('ticketMessageStatus', replyError.message);
+              return;
+            }
+            await loadTickets();
+          });
+          row.append(replyForm);
+        }
+        if (ticket.status === 'open' && roleRank[currentProfile.role] >= roleRank.helper) {
+          const closeButton = document.createElement('button');
+          closeButton.className = 'button button-small button-quiet';
+          closeButton.type = 'button';
+          closeButton.textContent = 'סגירת פנייה';
+          closeButton.addEventListener('click', async () => {
+            const { error: updateError } = await supabaseClient
+              .from('support_tickets')
+              .update({ status: 'closed' })
+              .eq('id', ticket.id);
+            if (updateError) {
+              showMessage('ticketMessageStatus', updateError.message);
+              return;
+            }
+            await loadTickets();
+          });
+          row.append(closeButton);
+        }
+        list.append(row);
+      });
+      if (!data.length) list.append(safeText('p', 'אין פניות פתוחות כרגע.'));
+    }
+
+    async function loadUsers() {
+      const { data, error } = await supabaseClient
+        .from('profiles')
+        .select('user_id,nickname,role')
+        .order('created_at', { ascending: false })
+        .limit(100);
+      if (error) throw error;
+      const target = document.getElementById('roleTarget');
+      const list = document.getElementById('userList');
+      target.replaceChildren();
+      list.replaceChildren();
+      data.filter((profile) => profile.role !== 'owner' && profile.user_id !== currentUser.id)
+        .forEach((profile) => {
+          const option = document.createElement('option');
+          option.value = profile.user_id;
+          option.textContent = `${profile.nickname || 'ללא כינוי'} · ${profile.role} · ${profile.user_id}`;
+          target.append(option);
+        });
+      data.forEach((profile) => {
+        appendDataRow(list, profile.nickname || 'ללא כינוי', `${roleNames[profile.role]} · ${profile.user_id}`);
+      });
+      const availableRoles = currentProfile.role === 'owner'
+        ? ['player', 'helper', 'mod', 'developer', 'admin']
+        : ['helper', 'mod', 'developer'];
+      const roleChoice = document.getElementById('roleChoice');
+      roleChoice.replaceChildren();
+      availableRoles.forEach((role) => {
+        const option = document.createElement('option');
+        option.value = role;
+        option.textContent = roleNames[role];
+        roleChoice.append(option);
+      });
+      if (!target.options.length) {
+        target.append(new Option('אין חשבונות שניתן לעדכן', ''));
+        document.querySelector('#roleForm button[type="submit"]').disabled = true;
+      } else {
+        document.querySelector('#roleForm button[type="submit"]').disabled = false;
+      }
+    }
+
+    async function loadModerationLogs() {
+      const { data, error } = await supabaseClient
+        .from('moderation_logs')
+        .select('target_user_id,action,reason,created_at')
+        .order('created_at', { ascending: false })
+        .limit(20);
+      if (error) throw error;
+      const list = document.getElementById('moderationList');
+      list.replaceChildren();
+      data.forEach((entry) => appendDataRow(list, `${entry.action} · ${entry.target_user_id}`, entry.reason));
+      if (!data.length) list.append(safeText('p', 'אין פעולות מודרציה מתועדות.'));
+    }
+
+    async function renderAccount() {
+      const authButton = document.querySelector('[data-open-profile]');
+      const summary = document.getElementById('accountSummary');
+      if (!currentUser) {
+        currentProfile = null;
+        adminPanel.hidden = true;
+        authButton.textContent = 'אזור שחקן';
+        return;
+      }
+      await loadProfile();
+      adminPanel.hidden = false;
+      authButton.textContent = 'לוח שחקן';
+      document.getElementById('signOutButton').hidden = false;
+      summary.replaceChildren(
+        safeText('span', `${currentProfile.nickname || currentUser.email} · `),
+        Object.assign(document.createElement('span'), {
+          className: 'role-tag',
+          textContent: roleNames[currentProfile.role]
+        })
+      );
+      document.getElementById('ticketFormCard').hidden = false;
+      const role = currentProfile.role;
+      document.getElementById('ticketQueueCard').hidden = false;
+      document.getElementById('onlineUsersCard').hidden = roleRank[role] < roleRank.admin;
+      document.getElementById('announcementCard').hidden = roleRank[role] < roleRank.developer;
+      document.getElementById('serverEditCard').hidden = roleRank[role] < roleRank.developer;
+      document.getElementById('moderationCard').hidden = roleRank[role] < roleRank.mod;
+      document.getElementById('roleManagementCard').hidden = roleRank[role] < roleRank.admin;
+      document.getElementById('ticketQueueCard').querySelector('h3').textContent =
+        roleRank[role] >= roleRank.helper ? 'תור פניות' : 'הפניות שלי';
+      const { error: presenceError } = await supabaseClient.rpc('touch_presence');
+      if (presenceError) throw presenceError;
+      await Promise.all([loadTickets(), loadOnlineCount()]);
+      if (roleRank[role] >= roleRank.mod) await loadModerationLogs();
+      if (roleRank[role] >= roleRank.admin) {
+        await Promise.all([loadUsers(), loadOnlineUsers()]);
+      }
+      if (presenceTimer) window.clearInterval(presenceTimer);
+      presenceTimer = window.setInterval(async () => {
+        if (!currentUser) return;
+        const { error: heartbeatError } = await supabaseClient.rpc('touch_presence');
+        if (heartbeatError) {
+          console.error(heartbeatError);
+          return;
+        }
+        await loadOnlineCount();
+        if (roleRank[currentProfile.role] >= roleRank.admin) {
+          await loadOnlineUsers().catch((error) => console.error(error));
+        }
+      }, 30000);
+    }
+
+    async function reportError(messageId, error) {
+      console.error(error);
+      showMessage(messageId, error.message || 'הפעולה נכשלה. נסו שוב.');
+    }
+
+    document.querySelector('[data-open-profile]').addEventListener('click', () => {
+      if (currentUser) {
+        adminPanel.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      openAuth();
+    });
+    document.querySelector('[data-close-auth]').addEventListener('click', closeAuth);
+    authModal.addEventListener('click', (event) => {
+      if (event.target === authModal) closeAuth();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && authModal.classList.contains('is-open')) closeAuth();
+    });
+    authModeToggle.addEventListener('click', () => setSignupMode(!signingUp));
+
+    authForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      authMessage.textContent = '';
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      try {
+        const result = signingUp
+          ? await supabaseClient.auth.signUp({
+              email,
+              password,
+              options: { data: { nickname: nicknameField.value.trim() } }
+            })
+          : await supabaseClient.auth.signInWithPassword({ email, password });
+        if (result.error) throw result.error;
+        if (signingUp && !result.data.session) {
+          authMessage.textContent = 'החשבון נוצר. בדקו את האימייל לאישור ההרשמה.';
+          return;
+        }
+        closeAuth();
+        await renderAccount();
+      } catch (error) {
+        await reportError('authMessage', error);
+      }
+    });
+
+    document.getElementById('signOutButton').addEventListener('click', async () => {
+      if (presenceTimer) window.clearInterval(presenceTimer);
+      presenceTimer = null;
+      const { error: presenceError } = await supabaseClient.rpc('clear_presence');
+      if (presenceError) console.error(presenceError);
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) await reportError('accountSummary', error);
+    });
+
+    document.getElementById('ticketForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const { error } = await supabaseClient.from('support_tickets').insert({
+        user_id: currentUser.id,
+        subject: form.get('subject').trim(),
+        message: form.get('message').trim()
+      });
+      if (error) {
+        await reportError('ticketMessageStatus', error);
+        return;
+      }
+      event.currentTarget.reset();
+      showMessage('ticketMessageStatus', 'הפנייה נשלחה.');
+      if (roleRank[currentProfile.role] >= roleRank.helper) await loadTickets();
+    });
+
+    document.getElementById('announcementForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const { error } = await supabaseClient.from('announcements').insert({
+        title: form.get('title').trim(),
+        body: form.get('body').trim(),
+        created_by: currentUser.id
+      });
+      if (error) {
+        await reportError('announcementMessage', error);
+        return;
+      }
+      event.currentTarget.reset();
+      showMessage('announcementMessage', 'ההודעה פורסמה.');
+      await loadAnnouncements();
+    });
+
+    document.getElementById('serverForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const { error } = await supabaseClient.from('server_status').update({
+        status: form.get('status'),
+        exp_rate: form.get('exp_rate').trim(),
+        drop_rate: form.get('drop_rate').trim(),
+        updated_at: new Date().toISOString()
+      }).eq('id', 1);
+      if (error) {
+        await reportError('serverMessage', error);
+        return;
+      }
+      showMessage('serverMessage', 'מצב השרת עודכן.');
+      await loadServerStatus();
+    });
+
+    document.getElementById('moderationForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const { error } = await supabaseClient.from('moderation_logs').insert({
+        target_user_id: form.get('target').trim(),
+        action: form.get('action'),
+        reason: form.get('reason').trim(),
+        created_by: currentUser.id
+      });
+      if (error) {
+        await reportError('moderationMessage', error);
+        return;
+      }
+      event.currentTarget.reset();
+      showMessage('moderationMessage', 'פעולת המודרציה תועדה. היא אינה משנה הרשאות במשחק Roblox.');
+      await loadModerationLogs();
+    });
+
+    document.getElementById('roleForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const { error } = await supabaseClient.rpc('set_user_role', {
+        target_user: form.get('user_id'),
+        target_role: form.get('role')
+      });
+      if (error) {
+        await reportError('roleMessage', error);
+        return;
+      }
+      showMessage('roleMessage', 'התפקיד עודכן.');
+      await loadUsers();
+    });
+
+    async function initialize() {
+      if (!isConfigured()) return;
+      try {
+        await new Promise((resolve, reject) => {
+          const sdk = document.createElement('script');
+          sdk.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+          sdk.onload = resolve;
+          sdk.onerror = () => reject(new Error('לא ניתן לטעון את רכיב ההתחברות של Supabase.'));
+          document.head.append(sdk);
+        });
+      } catch (error) {
+        backendError = error.message;
+        console.error(error);
+        return;
+      }
+      if (!window.supabase?.createClient) {
+        backendError = 'רכיב ההתחברות של Supabase לא נטען כראוי.';
+        return;
+      }
+      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      backendReady = true;
+      const { data, error } = await supabaseClient.auth.getSession();
+      if (error) {
+        console.error(error);
+        return;
+      }
+      currentUser = data.session?.user ?? null;
+      if (currentUser) {
+        try {
+          await renderAccount();
+        } catch (profileError) {
+          await reportError('accountSummary', profileError);
+        }
+      }
+      try {
+        await Promise.all([loadAnnouncements(), loadServerStatus(), loadOnlineCount()]);
+        window.setInterval(() => loadOnlineCount().catch((error) => console.error(error)), 30000);
+      } catch (loadError) {
+        console.error(loadError);
+      }
+      supabaseClient.auth.onAuthStateChange((_event, session) => {
+        currentUser = session?.user ?? null;
+        if (!currentUser) {
+          if (presenceTimer) window.clearInterval(presenceTimer);
+          presenceTimer = null;
+          renderAccount();
+          return;
+        }
+        window.setTimeout(() => {
+          renderAccount().catch((profileError) => reportError('accountSummary', profileError));
+        }, 0);
+      });
+    }
+
+    initialize().catch((error) => console.error(error));
+  </script>
+</body>
+</html>
